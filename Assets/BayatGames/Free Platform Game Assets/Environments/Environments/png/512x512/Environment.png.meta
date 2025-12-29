@@ -1,9 +1,16 @@
 fileFormatVersion: 2
 guid: 9d5b89b9b450d3b44939437c835dfc9c
+AssetOrigin:
+  serializedVersion: 1
+  productId: 85838
+  packageName: Free Platform Game Assets
+  packageVersion: 1.9.4
+  assetPath: Assets/BayatGames/Free Platform Game Assets/Environments/Environments/png/512x512/Environment.png
+  uploadId: 484258
 TextureImporter:
-  fileIDToRecycleName: {}
+  internalIDToNameTable: []
   externalObjects: {}
-  serializedVersion: 7
+  serializedVersion: 13
   mipmaps:
     mipMapMode: 0
     enableMipMap: 0
@@ -20,9 +27,12 @@ TextureImporter:
     externalNormalMap: 0
     heightScale: 0.25
     normalMapFilter: 0
+    flipGreenChannel: 0
   isReadable: 0
   streamingMipmaps: 0
   streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
   grayScaleToAlpha: 0
   generateCubemap: 6
   cubemapConvolution: 0
@@ -31,16 +41,16 @@ TextureImporter:
   maxTextureSize: 2048
   textureSettings:
     serializedVersion: 2
-    filterMode: -1
-    aniso: -1
-    mipBias: -100
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
     wrapU: 1
     wrapV: 1
     wrapW: 1
   nPOTScale: 0
   lightmap: 0
   compressionQuality: 50
-  spriteMode: 1
+  spriteMode: 2
   spriteExtrude: 1
   spriteMeshType: 1
   alignment: 0
@@ -50,15 +60,21 @@ TextureImporter:
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
   alphaIsTransparency: 1
-  spriteTessellationDetail: -1
+  spriteTessellationDetail: 0
   textureType: 8
   textureShape: 1
   singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
   maxTextureSizeSet: 0
   compressionQualitySet: 0
   textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 1
+  swizzle: 50462976
+  cookieLightType: 1
   platformSettings:
-  - serializedVersion: 2
+  - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
     maxTextureSize: 2048
     resizeAlgorithm: 0
@@ -68,28 +84,543 @@ TextureImporter:
     crunchedCompression: 0
     allowsAlphaSplitting: 0
     overridden: 0
+    ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: iOS
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WindowsStoreApps
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
   spriteSheet:
     serializedVersion: 2
-    sprites: []
-    outline: []
+    sprites:
+    - serializedVersion: 2
+      name: Environment_0
+      rect:
+        serializedVersion: 2
+        x: 6
+        y: 221
+        width: 255
+        height: 273
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d115d106467caa54bbe3425f1efb1658
+      internalID: -2106005445
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Environment_1
+      rect:
+        serializedVersion: 2
+        x: 270
+        y: 215
+        width: 228
+        height: 286
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b321a1712d283a2469628a8fa29237cf
+      internalID: 1400131577
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Environment_2
+      rect:
+        serializedVersion: 2
+        x: 23
+        y: 140
+        width: 93
+        height: 62
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e0a9655f921191f44a1cae29d0b0b5a0
+      internalID: 161549638
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Environment_3
+      rect:
+        serializedVersion: 2
+        x: 194
+        y: 131
+        width: 103
+        height: 61
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6c0f91d78740abc49a1f1f5209d2298a
+      internalID: 2104896379
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Environment_4
+      rect:
+        serializedVersion: 2
+        x: 383
+        y: 135
+        width: 116
+        height: 60
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5ccbb5699606203418446b80a5b543e5
+      internalID: -1348018577
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Environment_5
+      rect:
+        serializedVersion: 2
+        x: 34
+        y: 78
+        width: 51
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7a2a0d24aec065d47a8ac84dd6c4363a
+      internalID: -1549438497
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Environment_6
+      rect:
+        serializedVersion: 2
+        x: 127
+        y: 78
+        width: 60
+        height: 39
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 03e25f6e09857bb448f81ea35436f508
+      internalID: 2130562769
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Environment_7
+      rect:
+        serializedVersion: 2
+        x: 222
+        y: 80
+        width: 40
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 62f07f4f6baf07944bdfafb16f2dc651
+      internalID: -422571862
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Environment_8
+      rect:
+        serializedVersion: 2
+        x: 313
+        y: 79
+        width: 59
+        height: 39
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7efb34b333d0eed40a201a02b63613dd
+      internalID: 695518019
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Environment_9
+      rect:
+        serializedVersion: 2
+        x: 401
+        y: 71
+        width: 53
+        height: 50
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 41709df976082e24a848f188fd1052ab
+      internalID: 752522998
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Environment_10
+      rect:
+        serializedVersion: 2
+        x: 86
+        y: 14
+        width: 36
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 40725608262dacf4a83b203cc01e118a
+      internalID: 673508040
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Environment_11
+      rect:
+        serializedVersion: 2
+        x: 156
+        y: 9
+        width: 65
+        height: 39
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8fe0d6b9efaaa054a935512c11aa4093
+      internalID: -287689163
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Environment_12
+      rect:
+        serializedVersion: 2
+        x: 263
+        y: 17
+        width: 52
+        height: 38
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d4315b53c2bb4b94c9234e6878e0aa56
+      internalID: -1679120386
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Environment_13
+      rect:
+        serializedVersion: 2
+        x: 349
+        y: 4
+        width: 67
+        height: 56
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9fcb05f8dfeddd64d9f1bd3618b23b4d
+      internalID: -754400736
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline:
+    - - {x: 165, y: -24}
+      - {x: 242, y: 18}
+      - {x: 242, y: 234}
+      - {x: 31, y: 234}
+      - {x: 17, y: 221}
+      - {x: 17, y: 41}
+      - {x: 68, y: -27}
+      - {x: 157, y: -27}
+    - - {x: -87, y: -26}
+      - {x: -4, y: 45}
+      - {x: -4, y: 233}
+      - {x: -226, y: 233}
+      - {x: -249, y: 195}
+      - {x: -249, y: 56}
+      - {x: -206, y: -27}
+      - {x: -88, y: -27}
+    - - {x: -147, y: -101}
+      - {x: -147, y: -83}
+      - {x: -167, y: -63}
+      - {x: -211, y: -63}
+      - {x: -230, y: -84}
+      - {x: -230, y: -107}
+      - {x: -228, y: -108}
+      - {x: -152, y: -108}
+    - - {x: 24, y: -120}
+      - {x: 30, y: -105}
+      - {x: 30, y: -80}
+      - {x: 13, y: -65}
+      - {x: -29, y: -65}
+      - {x: -42, y: -76}
+      - {x: -52, y: -89}
+      - {x: -59, y: -103}
+      - {x: -59, y: -125}
+      - {x: -55, y: -126}
+      - {x: 12, y: -126}
+    - - {x: 225, y: -102}
+      - {x: 225, y: -87}
+      - {x: 205, y: -65}
+      - {x: 168, y: -65}
+      - {x: 146, y: -79}
+      - {x: 146, y: -105}
+      - {x: 148, y: -106}
+      - {x: 224, y: -106}
+    - - {x: 188, y: -174}
+      - {x: 192, y: -156}
+      - {x: 192, y: -140}
+      - {x: 188, y: -136}
+      - {x: 168, y: -136}
+      - {x: 148, y: -145}
+      - {x: 148, y: -150}
+      - {x: 161, y: -178}
+      - {x: 179, y: -178}
+    - - {x: -81, y: -168}
+      - {x: -81, y: -159}
+      - {x: -96, y: -136}
+      - {x: -107, y: -136}
+      - {x: -108, y: -138}
+      - {x: -107, y: -144}
+      - {x: -118, y: -141}
+      - {x: -125, y: -156}
+      - {x: -125, y: -162}
+      - {x: -120, y: -173}
+      - {x: -87, y: -173}
+    - - {x: 105, y: -144}
+      - {x: 104, y: -141}
+      - {x: 66, y: -141}
+      - {x: 64, y: -142}
+      - {x: 64, y: -174}
+      - {x: 105, y: -174}
+    - - {x: -180, y: -159}
+      - {x: -183, y: -155}
+      - {x: -185, y: -155}
+      - {x: -185, y: -147}
+      - {x: -192, y: -144}
+      - {x: -194, y: -144}
+      - {x: -208, y: -149}
+      - {x: -213, y: -154}
+      - {x: -213, y: -169}
+      - {x: -204, y: -171}
+      - {x: -180, y: -171}
+    - - {x: -8, y: -144}
+      - {x: -29, y: -144}
+      - {x: -29, y: -169}
+      - {x: -28, y: -170}
+      - {x: -7, y: -170}
+      - {x: -7, y: -164}
+      - {x: -3, y: -164}
+      - {x: 0, y: -163}
+      - {x: 0, y: -155}
+      - {x: -2, y: -153}
+      - {x: -5, y: -154}
+      - {x: -7, y: -157}
+      - {x: -7, y: -145}
+    - - {x: 48, y: -220}
+      - {x: 48, y: -205}
+      - {x: 23, y: -205}
+      - {x: 18, y: -207}
+      - {x: 18, y: -225}
+      - {x: 26, y: -238}
+      - {x: 44, y: -238}
+    - - {x: 154, y: -215}
+      - {x: 154, y: -211}
+      - {x: 153, y: -207}
+      - {x: 138, y: -213}
+      - {x: 138, y: -212}
+      - {x: 136, y: -206}
+      - {x: 119, y: -206}
+      - {x: 113, y: -212}
+      - {x: 113, y: -230}
+      - {x: 124, y: -244}
+      - {x: 142, y: -244}
+    - - {x: -50, y: -212}
+      - {x: -70, y: -212}
+      - {x: -84, y: -217}
+      - {x: -87, y: -223}
+      - {x: -87, y: -236}
+      - {x: -85, y: -242}
+      - {x: -50, y: -242}
+    - - {x: -147, y: -239}
+      - {x: -139, y: -233}
+      - {x: -139, y: -223}
+      - {x: -143, y: -218}
+      - {x: -146, y: -217}
+      - {x: -155, y: -217}
+      - {x: -164, y: -223}
+      - {x: -164, y: -234}
+      - {x: -161, y: -240}
+      - {x: -150, y: -240}
+    customData: 
     physicsShape: []
     bones: []
     spriteID: 1378aad1023f55f40b8a30c7974562bc
+    internalID: -592739188
     vertices: []
     indices: 
     edges: []
     weights: []
-  spritePackingTag: 
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Environment_0: -2106005445
+      Environment_1: 1400131577
+      Environment_10: 673508040
+      Environment_11: -287689163
+      Environment_12: -1679120386
+      Environment_13: -754400736
+      Environment_2: 161549638
+      Environment_3: 2104896379
+      Environment_4: -1348018577
+      Environment_5: -1549438497
+      Environment_6: 2130562769
+      Environment_7: -422571862
+      Environment_8: 695518019
+      Environment_9: 752522998
+  mipmapLimitGroupName: 
   pSDRemoveMatte: 0
-  pSDShowRemoveMatteOption: 0
   userData: 
   assetBundleName: 
   assetBundleVariant: 
-AssetOrigin:
-  serializedVersion: 1
-  productId: 85838
-  packageName: Free Platform Game Assets
-  packageVersion: 1.9.4
-  assetPath: Assets/BayatGames/Free Platform Game Assets/Environments/Environments/png/512x512/Environment.png
-  uploadId: 484258
