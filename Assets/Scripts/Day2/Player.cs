@@ -9,12 +9,11 @@ public class Player : MonoBehaviour
     GameObject player;
     void Start()
     {
-
     }
 
     // Update is called once per frame
     void Update()
     {
-    
+        
     }
 }
