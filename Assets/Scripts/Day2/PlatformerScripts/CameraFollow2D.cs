@@ -2,7 +2,7 @@ using UnityEngine;
 
 public class CameraFollow2D : MonoBehaviour
 {
-    private GameObject player; 
+    private GameObject player;
     [SerializeField] private float smoothSpeed = 4f; // Adjust for smooth movement
     [SerializeField] private Vector3 offset = new Vector3(0, 0, -10); // Keep the camera behind
 
