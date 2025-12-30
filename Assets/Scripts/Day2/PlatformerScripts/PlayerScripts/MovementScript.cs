@@ -10,101 +10,62 @@ public class MovementScript : MonoBehaviour
     [SerializeField] private LayerMask wallLayer;
     private float wallJumpCooldown;
     private float horizontalInput;
-
+    float verticalInput;
+    private Animator animator;
     private void Awake()
     {
         body = GetComponent<Rigidbody2D>();
         boxCollider = GetComponent<BoxCollider2D>();
+        animator = GetComponent<Animator>();
     }
 
     private void Update()
     {
-        horizontalInput = Input.GetAxis("Horizontal");
-        //flip player when moving left-right
-        if (horizontalInput > 0.01f)
-        {
-            transform.localScale = new Vector3(Mathf.Abs(transform.localScale.x), transform.localScale.y, transform.localScale.z);
+         horizontalInput = Input.GetAxis("Horizontal");
+         
+        transform.position += new Vector3(horizontalInput, 0, 0)*speed*Time.deltaTime;
+
+        if (horizontalInput > 0) {
+            animator.SetBool("isRunning", true);
+            transform.localScale =new Vector3(Mathf.Abs(transform.localScale.x), transform.localScale.y, transform.localScale.z);
+
         }
-        else if (horizontalInput < -0.01f)
+        else if (horizontalInput < 0)
         {
+            animator.SetBool("isRunning", true);
             transform.localScale = new Vector3(-Mathf.Abs(transform.localScale.x), transform.localScale.y, transform.localScale.z);
+
         }
-
-
-        //wall jump logic
-        if (wallJumpCooldown > 0.2f)
+        else if(horizontalInput == 0)
         {
-            body.linearVelocity = new Vector2(horizontalInput * speed, body.linearVelocity.y);
-
-            if (onWall() && !isGrounded())
-            {
-                body.gravityScale = 0;
-                body.linearVelocity = Vector2.zero;
-            }
-            else
-                body.gravityScale = 7;
-
-            if (Input.GetKey(KeyCode.Space))
-                Jump();
+            animator.SetBool("isRunning", false);
         }
-        else
-            wallJumpCooldown += Time.deltaTime;
-    }
+        if (body.linearVelocity.x < 0)
+        {
+            
+            animator.SetBool("Falling", false);
+            
 
-    private void Jump()
-    {
+        }
+        if(Input.GetKeyDown(KeyCode.Space))
+        {
+            jump();
+            animator.SetTrigger("Jump");
+        }
+        
+
+
+    }
+    private void jump() {
         if (isGrounded())
         {
-            body.linearVelocity = new Vector2(body.linearVelocity.x, jumpPower);
-        }
-        else if (onWall() && !isGrounded())
-        {
-            if (horizontalInput == 0)
-            {
-                body.linearVelocity = new Vector2(-Mathf.Sign(transform.localScale.x) * 10, 0);
-                transform.localScale = new Vector3(-Mathf.Sign(transform.localScale.x), transform.localScale.y, transform.localScale.z);
-            }
-            else
-                body.linearVelocity = new Vector2(-Mathf.Sign(transform.localScale.x) * 3, 6);
+            transform.position+= new Vector3(0, jumpPower*Time.deltaTime, 0);
 
-            wallJumpCooldown = 0;
+            
+            animator.SetBool("isRunning", false);
         }
     }
 
-    private void jump()
-    {
-        if (isGrounded())
-        {
-            body.linearVelocity = new Vector2(body.linearVelocity.x, jumpPower);
-        }
-        else if (onWall() && !isGrounded())
-        {
-            if (horizontalInput == 0)
-            {
-                body.linearVelocity = new Vector2(-Mathf.Sign(transform.localScale.x) * 10, 0);
-                transform.localScale = new Vector3(-Mathf.Sign(transform.localScale.x), transform.localScale.y, transform.localScale.z);
-            }
-            else
-                body.linearVelocity = new Vector2(-Mathf.Sign(transform.localScale.x) * 3, 6);
+    private bool isGrounded() { return true; }
 
-            wallJumpCooldown = 0;
-        }
-    }
-
-    private void OnCollisionEnter2D(Collision2D collision)
-    {
-    }
-
-
-    private bool isGrounded()
-    {
-        RaycastHit2D raycastHit = Physics2D.BoxCast(boxCollider.bounds.center, boxCollider.bounds.size, 0, Vector2.down, 0.1f, groundLayer);
-        return raycastHit.collider != null;
-    }
-
-    private bool onWall()
-    {
-        RaycastHit2D raycastHit = Physics2D.BoxCast(boxCollider.bounds.center, boxCollider.bounds.size, 0, new Vector2(transform.localScale.x, 0), 0.1f, wallLayer);
-        return raycastHit.collider != null;
-    }
 }

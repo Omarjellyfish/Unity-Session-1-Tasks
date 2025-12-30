@@ -2,8 +2,8 @@ using UnityEngine;
 
 public class CameraFollow2D : MonoBehaviour
 {
-    private GameObject player; // Assign your player in the Inspector
-    [SerializeField] private float smoothSpeed = 0.1f; // Adjust for smooth movement
+    private GameObject player; 
+    [SerializeField] private float smoothSpeed = 4f; // Adjust for smooth movement
     [SerializeField] private Vector3 offset = new Vector3(0, 0, -10); // Keep the camera behind
 
 
@@ -11,7 +11,7 @@ public class CameraFollow2D : MonoBehaviour
     {
         player = GameObject.FindGameObjectWithTag("Player");
     }
-    private void FixedUpdate()
+    private void LateUpdate()
     {
         if (player != null)
         {
