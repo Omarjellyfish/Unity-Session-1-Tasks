@@ -14,6 +14,7 @@ GameObject:
   - component: {fileID: 1927875912474462590}
   - component: {fileID: 8843998816940929062}
   - component: {fileID: 1650619995932265726}
+  - component: {fileID: 7903322738196741030}
   m_Layer: 0
   m_Name: Player
   m_TagString: Player
@@ -181,7 +182,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MovementScript
   speed: 12
-  jumpPower: 20
+  jumpPower: 50
   groundLayer:
     serializedVersion: 2
     m_Bits: 128
@@ -203,3 +204,25 @@ MonoBehaviour:
   SpawnPoint: {fileID: 1539755138245294310, guid: 82bdfc7bd93b2fc4f85435c7f522751e, type: 3}
   deadZoneY: -10
   player: {fileID: 2344593558601631091}
+--- !u!95 &7903322738196741030
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2344593558601631091}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: 0c11b1d99869c3e4b85bf10229a78756, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
