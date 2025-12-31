@@ -112,7 +112,7 @@ Rigidbody2D:
   m_LinearDamping: 0
   m_AngularDamping: 0.05
   m_GravityScale: 1
-  m_Material: {fileID: 0}
+  m_Material: {fileID: 6200000, guid: 6351a73eedfd6424c94906c98f00e8ef, type: 2}
   m_IncludeLayers:
     serializedVersion: 2
     m_Bits: 0
@@ -181,14 +181,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3a520cfc03f783c4ea8cced3aad4db9c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MovementScript
-  speed: 12
-  jumpPower: 50
+  speed: 9
+  jumpPower: 7
   groundLayer:
     serializedVersion: 2
     m_Bits: 128
-  wallLayer:
-    serializedVersion: 2
-    m_Bits: 0
+  rayLength: 1
 --- !u!114 &1650619995932265726
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -201,7 +199,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ac5f9d0b99a444c4589fe07a24aa6dea, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Player
-  SpawnPoint: {fileID: 1539755138245294310, guid: 82bdfc7bd93b2fc4f85435c7f522751e, type: 3}
+  SpawnPoint: {fileID: 37512131409747009, guid: 82bdfc7bd93b2fc4f85435c7f522751e, type: 3}
   deadZoneY: -10
   player: {fileID: 2344593558601631091}
 --- !u!95 &7903322738196741030

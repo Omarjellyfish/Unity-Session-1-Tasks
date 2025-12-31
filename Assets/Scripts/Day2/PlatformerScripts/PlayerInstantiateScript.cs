@@ -6,15 +6,31 @@ public class PlayerInstantiateScript : MonoBehaviour
     [SerializeField]
     GameObject Player;
     [SerializeField]
-    Vector3 SpawnPos;
+    GameObject SpawnPos;
+    /*[SerializeField]GameObject Deadzone;*/
+    [SerializeField]
+    private float deadZoneY = -10f;
+    private Rigidbody2D rb;
     void Awake()
     {
-        Instantiate(Player, SpawnPos, Quaternion.identity);
+        var spawned_player = Instantiate(Player, SpawnPos.transform.position, Quaternion.identity);
+        rb = spawned_player.GetComponent<Rigidbody2D>();
     }
 
     // Update is called once per frame
     void Update()
     {
-        
+        if (rb.transform.position.y < deadZoneY)
+        {
+            Respawn();
+        }
+
+
+    }
+    void Respawn()
+    {
+        if (rb != null)
+            rb.linearVelocity = Vector2.zero;
+        rb.transform.position=SpawnPos.transform.position;
     }
 }

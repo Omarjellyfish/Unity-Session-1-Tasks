@@ -2,72 +2,97 @@ using UnityEngine;
 
 public class MovementScript : MonoBehaviour
 {
-    [SerializeField] private float speed;
-    [SerializeField] private float jumpPower;
-    private Rigidbody2D body;
-    private BoxCollider2D boxCollider;
+    [SerializeField] private float speed = 8f;
+    [SerializeField] private float jumpPower = 12f;
     [SerializeField] private LayerMask groundLayer;
-    [SerializeField] private LayerMask wallLayer;
-    private float wallJumpCooldown;
-    private float horizontalInput;
-    float verticalInput;
+    [SerializeField] private float rayLength = 0.6f; // Adjust based on player height
+
+    private Rigidbody2D rb;
     private Animator animator;
+    private float horizontalInput;
+    private Vector2 slopeNormalPerpendicular;
+    private bool isOnSlope;
+
     private void Awake()
     {
-        body = GetComponent<Rigidbody2D>();
-        boxCollider = GetComponent<BoxCollider2D>();
+        rb = GetComponent<Rigidbody2D>();
         animator = GetComponent<Animator>();
     }
 
     private void Update()
     {
-        horizontalInput = Input.GetAxis("Horizontal");
+        horizontalInput = Input.GetAxisRaw("Horizontal");
 
-        transform.position += new Vector3(horizontalInput, 0, 0) * speed * Time.deltaTime;
-
-        if (horizontalInput > 0)
+        // Handle Jumping
+        if (Input.GetKeyDown(KeyCode.Space) && isGrounded())
         {
-            animator.SetBool("isRunning", true);
-            transform.localScale = new Vector3(Mathf.Abs(transform.localScale.x), transform.localScale.y, transform.localScale.z);
-
-        }
-        else if (horizontalInput < 0)
-        {
-            animator.SetBool("isRunning", true);
-            transform.localScale = new Vector3(-Mathf.Abs(transform.localScale.x), transform.localScale.y, transform.localScale.z);
-
-        }
-        else if (horizontalInput == 0)
-        {
-            animator.SetBool("isRunning", false);
-        }
-        if (body.linearVelocity.x < 0)
-        {
-
-            animator.SetBool("Falling", false);
-
-
-        }
-        if (Input.GetKeyDown(KeyCode.Space))
-        {
-            jump();
+            rb.linearVelocity = new Vector2(rb.linearVelocity.x, jumpPower);
             animator.SetTrigger("Jump");
         }
 
-
-
+        // Handle Animations & Direction
+        UpdateAnimations();
     }
-    private void jump()
+
+    private void FixedUpdate()
     {
-        if (isGrounded())
+        CheckSlope();
+        ApplyMovement();
+    }
+
+    private void CheckSlope()
+    {
+        // Raycast down to find the ground normal
+        RaycastHit2D hit = Physics2D.Raycast(transform.position, Vector2.down, rayLength, groundLayer);
+
+        if (hit)
         {
-            transform.position += new Vector3(0, jumpPower * Time.deltaTime, 0);
+            // Calculate the vector parallel to the slope
+            slopeNormalPerpendicular = Vector2.Perpendicular(hit.normal).normalized;
+            // Reverse it so moving 'right' (positive X) results in the correct direction
+            slopeNormalPerpendicular *= -1;
 
-
-            animator.SetBool("isRunning", false);
+            // Check if we are on a significant slope (not just flat ground)
+            isOnSlope = Mathf.Abs(hit.normal.x) > 0.05f;
+        }
+        else
+        {
+            isOnSlope = false;
         }
     }
 
-    private bool isGrounded() { return true; }
+    private void ApplyMovement()
+    {
+        if (isGrounded() && isOnSlope)
+        {
+            // Move parallel to the slope (Prevents flying off)
+            rb.linearVelocity = slopeNormalPerpendicular * (speed * horizontalInput);
+        }
+        else
+        {
+            // Standard movement on flat ground or in air
+            rb.linearVelocity = new Vector2(horizontalInput * speed, rb.linearVelocity.y);
+        }
+    }
 
+    private void UpdateAnimations()
+    {
+        // Flip Sprite
+        if (horizontalInput > 0)
+            transform.localScale = new Vector3(Mathf.Abs(transform.localScale.x), transform.localScale.y, 1);
+        else if (horizontalInput < 0)
+            transform.localScale = new Vector3(-Mathf.Abs(transform.localScale.x), transform.localScale.y, 1);
+
+        animator.SetBool("isRunning", horizontalInput != 0);
+        animator.SetBool("Falling", rb.linearVelocity.y < -0.1f);
+        if (!(rb.linearVelocityY>0.1f))
+        {
+            animator.ResetTrigger("Jump");
+        }
+    }
+
+    private bool isGrounded()
+    {
+        return Physics2D.Raycast(transform.position, Vector2.down, rayLength, groundLayer);
+    }
 }
