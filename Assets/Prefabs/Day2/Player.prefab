@@ -15,7 +15,7 @@ GameObject:
   - component: {fileID: 8843998816940929062}
   - component: {fileID: 1650619995932265726}
   - component: {fileID: 7903322738196741030}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Player
   m_TagString: Player
   m_Icon: {fileID: 0}
@@ -199,9 +199,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ac5f9d0b99a444c4589fe07a24aa6dea, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Player
-  SpawnPoint: {fileID: 37512131409747009, guid: 82bdfc7bd93b2fc4f85435c7f522751e, type: 3}
-  deadZoneY: -10
-  player: {fileID: 2344593558601631091}
+  invincibilityTime: 2
 --- !u!95 &7903322738196741030
 Animator:
   serializedVersion: 7
