@@ -42,7 +42,7 @@ public class GameManager : MonoBehaviour
     private void Start()
     {
         currentLives = maxLives;
-        spawnManager = FindObjectOfType<PlayerSpawnManager>();
+        spawnManager = FindFirstObjectByType<PlayerSpawnManager>();
 
         if (spawnManager == null)
         {
