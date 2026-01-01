@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.XR;
 
 [RequireComponent(typeof(Rigidbody2D))]
 [RequireComponent(typeof(Collider2D))]
@@ -8,9 +9,10 @@ public class MovementScript : MonoBehaviour
     [SerializeField] private float maxSpeed = 15f;
     [SerializeField] private float acceleration = 80f;
     [SerializeField] private float deceleration = 100f;
-
     [Header("Jump")]
     [SerializeField] private float jumpPower = 12f;
+    [SerializeField] private float downForce = 1f;
+
 
     [Header("Ground Check")]
     [SerializeField] private LayerMask groundLayer;
@@ -38,7 +40,6 @@ public class MovementScript : MonoBehaviour
         rb = GetComponent<Rigidbody2D>();
         col = GetComponent<Collider2D>();
         animator = GetComponent<Animator>();
-
         defaultDamping = rb.linearDamping;
     }
 
@@ -52,9 +53,15 @@ public class MovementScript : MonoBehaviour
         grounded = IsGrounded();
 
         // Damping (air control feel)
-        rb.linearDamping = grounded ? defaultDamping : inAirDamping;
-
-        UpdateAnimations();
+        if (!grounded) {
+            rb.linearDamping = inAirDamping;
+            rb.AddForce(Vector2.down * downForce, ForceMode2D.Force);
+        }
+        else
+        {
+            rb.linearDamping = defaultDamping;
+        }
+            UpdateAnimations();
         Flip();
     }
 
@@ -65,7 +72,6 @@ public class MovementScript : MonoBehaviour
         if (jumpPressed)
         {
             jumpPressed = false;
-
             if (grounded)
             {
                 // Reset vertical speed so jump height is consistent
@@ -111,7 +117,7 @@ public class MovementScript : MonoBehaviour
         if (!animator) return;
 
         animator.SetBool(HashIsRunning, Mathf.Abs(moveInput) > 0.01f);
-        animator.SetBool(HashFalling, rb.linearVelocity.y < -0.1f);
+        animator.SetBool(HashFalling, rb.linearVelocity.y < -0.2f);
 
         // Optional: only if you add a "Grounded" bool in Animator
         // animator.SetBool(HashGrounded, grounded);
