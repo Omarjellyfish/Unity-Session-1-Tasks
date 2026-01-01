@@ -135,14 +135,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3a520cfc03f783c4ea8cced3aad4db9c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MovementScript
-  speed: 5
-  maxSpeed: 10
-  jumpPower: 7
-  decel: 15
+  maxSpeed: 12
+  acceleration: 80
+  deceleration: 100
+  jumpPower: 8
   groundLayer:
     serializedVersion: 2
     m_Bits: 128
-  rayLength: 1
+  groundRayLength: 0.1
   inAirDamping: 1
 --- !u!114 &1650619995932265726
 MonoBehaviour:

@@ -9,7 +9,7 @@ public class EnemyMace : Enemy
     [SerializeField] private float frequency = 1f;
 
     private Vector2 startPos;
-    void Start()
+    private new void Start()
     {
         base.Start();
         startPos = transform.position;
