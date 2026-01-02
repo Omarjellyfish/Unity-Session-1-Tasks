@@ -1,4 +1,4 @@
-using UnityEngine;
+/*using UnityEngine;
 
 public class Aim : MonoBehaviour
 {
@@ -18,3 +18,4 @@ public class Aim : MonoBehaviour
         transform.right=transform.up=Vector3.Lerp(transform.up,direction, rotationSpeed);
     } 
 }
+*/

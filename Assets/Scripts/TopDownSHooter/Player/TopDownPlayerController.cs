@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 
 public class TopDownPlayerController : MonoBehaviour
@@ -7,8 +8,16 @@ public class TopDownPlayerController : MonoBehaviour
     [SerializeField] private GameObject body;
     [SerializeField] private GameObject flashlightObject;  // Reference to flashlight visual
     [SerializeField] private GameObject gunObject;         // Reference to gun visual
+
     private Animator? feetAnimator;
     private Animator? bodyAnimator;  // Optional: if body has different animations per item
+
+    [Header("Animations")]
+    private int anim_Shoot = Animator.StringToHash("PistolShoot");
+    private float shootDur = 0f;
+    private int anim_Reload = Animator.StringToHash("PistolReload");
+    private float reloadDur = 0f;
+
 
     [Header("Movement")]
     public float moveSpeed = 5f;
@@ -20,7 +29,7 @@ public class TopDownPlayerController : MonoBehaviour
     // Item system
     public enum EquippedItem
     {
-        
+
         Flashlight = 0,
         Pistol = 1,
     }
@@ -31,8 +40,13 @@ public class TopDownPlayerController : MonoBehaviour
     void Start()
     {
         rb = GetComponent<Rigidbody2D>();
+        //Animation setup
         feetAnimator = feet.GetComponent<Animator>();
         bodyAnimator = body.GetComponent<Animator>();  // Optional
+
+        shootDur = GetClipLength("PistolShoot");
+        reloadDur = GetClipLength("PistolReload");
+
 
         // Initialize equipment state
         UpdateEquipmentVisuals();
@@ -84,6 +98,7 @@ public class TopDownPlayerController : MonoBehaviour
         {
             CycleItem(-1);
         }
+
     }
 
     void EquipItem(EquippedItem item)
@@ -115,6 +130,8 @@ public class TopDownPlayerController : MonoBehaviour
                 // Nothing equipped - maybe show empty hands animation
                 if (bodyAnimator != null)
                     bodyAnimator.SetInteger("EquippedItem", 0);
+                if (flashlightObject != null)
+                    flashlightObject.SetActive(true);
                 break;
             case EquippedItem.Pistol:
                 if (gunObject != null)
@@ -205,19 +222,32 @@ public class TopDownPlayerController : MonoBehaviour
     void Shoot()
     {
         Debug.Log("BANG!");
+        StartCoroutine(ShootCo(shootDur));
         // Add your shooting logic here:
         // - Instantiate bullet
         // - Play sound
         // - Muzzle flash
         // - Reduce ammo
     }
-
+    
     void Reload()
     {
         Debug.Log("Reloading...");
+        StartCoroutine(ReloadCo(reloadDur));
         // Add reload logic here
     }
 
+    //GET ANIMATION LENGTHS FOR BODY
+    private float GetClipLength(string clipName)
+    {
+        RuntimeAnimatorController ac = bodyAnimator.runtimeAnimatorController;
+        foreach (AnimationClip clip in ac.animationClips)
+        {
+            if (clip.name == clipName)
+                return clip.length;
+        }
+        return 0f;
+    }
     void UpdateAnimations()
     {
         bool isMoving = Mathf.Abs(rb.linearVelocity.x) > limit.x ||
@@ -228,7 +258,7 @@ public class TopDownPlayerController : MonoBehaviour
         // Optional: Set body animation based on movement AND equipped item
         if (bodyAnimator != null)
         {
-            bodyAnimator.SetBool("isMoving", isMoving);
+            bodyAnimator.SetBool("IsMoving", isMoving);
         }
     }
 
@@ -246,5 +276,22 @@ public class TopDownPlayerController : MonoBehaviour
     public EquippedItem GetCurrentItem()
     {
         return currentItem;
+    }
+
+
+    private IEnumerator ShootCo(float time)
+    {
+        bodyAnimator.SetTrigger("Shoot");
+        Debug.Log(time);
+        yield return new WaitForSeconds(time+0.1f);
+        bodyAnimator.ResetTrigger("Shoot");
+
+    }
+    private IEnumerator ReloadCo(float time)
+    {
+        bodyAnimator.SetTrigger("Reload");
+        yield return new WaitForSeconds(time+0.1f);
+        bodyAnimator.ResetTrigger("Reload");
+
     }
 }
