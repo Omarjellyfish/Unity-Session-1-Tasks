@@ -12,15 +12,15 @@ public class MovementScript : MonoBehaviour
     [Header("Jump")]
     [SerializeField] private float jumpPower = 12f;
     [SerializeField] private float downForce = 1f;
-
-
+    [SerializeField] private int jumpCount= 2;
+    private int jumpedCount = 0;
     [Header("Ground Check")]
     [SerializeField] private LayerMask groundLayer;
     [SerializeField] private float groundRayLength = 0.08f;
 
     [Header("Damping")]
-    [SerializeField] private float inAirDamping = 0f;
-
+/*    [SerializeField] private float inAirDamping = 0f;
+*/
     private Rigidbody2D rb;
     private Collider2D col;
     private Animator animator;
@@ -54,33 +54,37 @@ public class MovementScript : MonoBehaviour
 
         // Damping (air control feel)
         if (!grounded) {
-            rb.linearDamping = defaultDamping;
+            //add damping 
             rb.AddForce(Vector2.down*downForce, ForceMode2D.Force);
         }
         else
         {
+
             rb.linearDamping = defaultDamping;
+            jumpedCount = 0;
         }
             UpdateAnimations();
         Flip();
+        if (jumpPressed)
+        {
+            jumpPressed = false;
+            if (grounded || jumpedCount < jumpCount)
+            {
+                // Reset vertical speed so jump height is consistent
+                rb.linearVelocity = new Vector2(rb.linearVelocity.x, 0f);
+                rb.AddForce(Vector2.up * jumpPower , ForceMode2D.Impulse);
+                jumpedCount++;
+
+                if (animator) animator.SetTrigger(HashJump);
+            }
+        }
     }
 
     private void FixedUpdate()
     {
         ApplyHorizontalMovement();
 
-        if (jumpPressed)
-        {
-            jumpPressed = false;
-            if (grounded)
-            {
-                // Reset vertical speed so jump height is consistent
-                rb.linearVelocity = new Vector2(rb.linearVelocity.x, 0f);
-                rb.AddForce(Vector2.up * jumpPower, ForceMode2D.Impulse);
-
-                if (animator) animator.SetTrigger(HashJump);
-            }
-        }
+        
     }
 
     private void ApplyHorizontalMovement()
@@ -123,15 +127,5 @@ public class MovementScript : MonoBehaviour
         // animator.SetBool(HashGrounded, grounded);
     }
 
-#if UNITY_EDITOR
-    private void OnDrawGizmosSelected()
-    {
-        if (!col) col = GetComponent<Collider2D>();
-        if (!col) return;
 
-        Bounds b = col.bounds;
-        Vector2 origin = new Vector2(b.center.x, b.min.y + 0.02f);
-        Gizmos.DrawLine(origin, origin + Vector2.down * groundRayLength);
-    }
-#endif
 }
