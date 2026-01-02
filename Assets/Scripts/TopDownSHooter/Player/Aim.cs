@@ -1,21 +1,21 @@
-/*using UnityEngine;
+using UnityEngine;
 
 public class Aim : MonoBehaviour
 {
-    public float rotationSpeed = 1.0f;
-    
-    // Update is called once per frame
-    void Update()
-    {
-        faceMouse();
-        
-    }
-    void faceMouse() {
-        Vector3 mousePos = Input.mousePosition;
-        mousePos = Camera.main.ScreenToWorldPoint(mousePos);
-        Vector2 direction=new Vector2(mousePos.x-transform.position.x, mousePos.y-transform.position.y);
 
-        transform.right=transform.up=Vector3.Lerp(transform.up,direction, rotationSpeed);
-    } 
+
+    private Vector3 targetPos;
+    Vector3 mousePos;
+    // Update is called once per frame
+    private void Update()
+    {
+        mousePos = Input.mousePosition;
+        mousePos = Camera.main.ScreenToWorldPoint(mousePos);
+        targetPos=new Vector3(mousePos.x, mousePos.y,transform.position.z);
+        transform.position = targetPos;
+    }
+    
+    
+
+
 }
-*/

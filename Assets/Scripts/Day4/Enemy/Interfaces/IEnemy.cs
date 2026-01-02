@@ -5,5 +5,5 @@ public interface IEnemy
     void Attack();
     void Move();
 
-    void TakeDamage(float damage);
+    void TakeDamage(int damage);
 }
