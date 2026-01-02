@@ -13,6 +13,9 @@ public class GameManager : MonoBehaviour
     private PlayerSpawnManager spawnManager;
     private int currentLives;
 
+    // coin tracking
+    private int coinCount;
+
     private void Awake()
     {
         if (Instance == null)
@@ -43,6 +46,8 @@ public class GameManager : MonoBehaviour
     {
         currentLives = maxLives;
         spawnManager = FindFirstObjectByType<PlayerSpawnManager>();
+
+        coinCount = GameObject.FindGameObjectsWithTag("Collectable").Length;
 
         if (spawnManager == null)
         {
@@ -103,4 +108,13 @@ public class GameManager : MonoBehaviour
 
     public int GetCurrentLives() => currentLives;
     public int GetMaxLives() => maxLives;
+
+    // coin API
+    public void CollectCoin()
+    {
+        coinCount = Mathf.Max(0, coinCount - 1);
+        Debug.Log($"Collected coin. Remaining: {coinCount}");
+    }
+
+    public int GetCoinCount() => coinCount;
 }

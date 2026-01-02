@@ -7,7 +7,7 @@ public class Player : MonoBehaviour
 {
     [Header("Player Stats")]
     [SerializeField] private float invincibilityTime = 2f;
-
+    [SerializeField] private int PlayerHealth = 100;
     private Rigidbody2D rb;
     private Animator animator;
     private bool isDead = false;
@@ -17,20 +17,17 @@ public class Player : MonoBehaviour
     public static event System.Action OnPlayerDeath;
     public static event System.Action OnPlayerRespawn;
 
-    private int? coinCount;
-
     private void Start()
     {
         rb = GetComponent<Rigidbody2D>();
         animator = GetComponent<Animator>();
-        coinCount=GameObject.FindGameObjectsWithTag("Collectable").Count();
-        //move coins logic in game manager
     }
 
     private void OnCollisionEnter2D(Collision2D collision)
     {
         if (collision.gameObject.CompareTag("Enemy"))
         {
+            
             if (!isDead && !isInvincible)
             {
                 TriggerDeath();
@@ -44,11 +41,16 @@ public class Player : MonoBehaviour
         if (other.gameObject.CompareTag("Collectable"))
         {
             other.gameObject.SetActive(false);
-            Debug.Log($"CoinCount Before {coinCount}");
-            coinCount--;
-            Debug.Log($"CoinCount After{coinCount}");
+            if (GameManager.Instance != null)
+            {
+                GameManager.Instance.CollectCoin();
+                Debug.Log($"CoinCount After {GameManager.Instance.GetCoinCount()}");
+            }
+            else
+            {
+                Debug.LogWarning("GameManager.Instance is null - coin not tracked.");
+            }
         }
-        if (coinCount == 0) coinCount = 0;
         //set can win to true with event;
     }
 
@@ -77,7 +79,7 @@ public class Player : MonoBehaviour
         transform.position = respawnPosition;
         transform.rotation = Quaternion.identity;
         animator.SetBool("Death", false);
-        
+
         if (rb != null)
         {
             rb.simulated = true;

@@ -54,8 +54,8 @@ public class MovementScript : MonoBehaviour
 
         // Damping (air control feel)
         if (!grounded) {
-            rb.linearDamping = inAirDamping;
-            rb.AddForce(Vector2.down * downForce, ForceMode2D.Force);
+            rb.linearDamping = defaultDamping;
+            rb.AddForce(Vector2.down*downForce, ForceMode2D.Force);
         }
         else
         {
