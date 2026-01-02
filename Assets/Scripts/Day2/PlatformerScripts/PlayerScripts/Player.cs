@@ -7,7 +7,6 @@ public class Player : MonoBehaviour
 {
     [Header("Player Stats")]
     [SerializeField] private float invincibilityTime = 2f;
-    [SerializeField] private int PlayerHealth = 100;
     private Rigidbody2D rb;
     private Animator animator;
     private bool isDead = false;

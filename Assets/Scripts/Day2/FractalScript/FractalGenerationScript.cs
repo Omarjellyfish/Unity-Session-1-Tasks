@@ -11,8 +11,8 @@ public class FractalGenerationScript : MonoBehaviour
     [SerializeField]
     int CubeSize=1;
 
-    [SerializeField]
-    float ScaleFactor = 0.5f;
+    /*[SerializeField]
+    float ScaleFactor = 0.5f;*/
 
     [SerializeField]
     Vector3 StartPos= Vector3.zero;
