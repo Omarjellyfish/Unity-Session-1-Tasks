@@ -14,7 +14,7 @@ GameObject:
   - component: {fileID: 1016788525735148419}
   - component: {fileID: 8843998816940929062}
   - component: {fileID: 1650619995932265726}
-  - component: {fileID: 7421215254076208886}
+  - component: {fileID: 5435116963697558544}
   m_Layer: 3
   m_Name: Player
   m_TagString: Player
@@ -160,13 +160,13 @@ MonoBehaviour:
   maxSpeed: 9
   acceleration: 80
   deceleration: 100
-  jumpPower: 15
-  downForce: 5
+  jumpPower: 9
+  downForce: 9
+  jumpCount: 2
   groundLayer:
     serializedVersion: 2
     m_Bits: 128
   groundRayLength: 0.15
-  inAirDamping: 5
 --- !u!114 &1650619995932265726
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -180,9 +180,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Player
   invincibilityTime: 2
-  PlayerHealth: 100
---- !u!70 &7421215254076208886
-CapsuleCollider2D:
+--- !u!61 &5435116963697558544
+BoxCollider2D:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -191,7 +190,7 @@ CapsuleCollider2D:
   m_Enabled: 1
   serializedVersion: 3
   m_Density: 1
-  m_Material: {fileID: 0}
+  m_Material: {fileID: 6200000, guid: 6351a73eedfd6424c94906c98f00e8ef, type: 2}
   m_IncludeLayers:
     serializedVersion: 2
     m_Bits: 0
@@ -216,5 +215,14 @@ CapsuleCollider2D:
   m_CompositeOperation: 0
   m_CompositeOrder: 0
   m_Offset: {x: 0, y: 0}
-  m_Size: {x: 0.7, y: 0.76}
-  m_Direction: 0
+  m_SpriteTilingProperty:
+    border: {x: 0, y: 0, z: 0, w: 0}
+    pivot: {x: 0.5, y: 0.5}
+    oldSize: {x: 0.73, y: 0.73}
+    newSize: {x: 0.73, y: 0.73}
+    adaptiveTilingThreshold: 0.5
+    drawMode: 0
+    adaptiveTiling: 0
+  m_AutoTiling: 0
+  m_Size: {x: 0.73, y: 0.73}
+  m_EdgeRadius: 0

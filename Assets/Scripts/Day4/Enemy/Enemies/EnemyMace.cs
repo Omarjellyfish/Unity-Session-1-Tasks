@@ -4,8 +4,8 @@ public class EnemyMace : Enemy
 {
     // Start is called once before the first execution of Update after the MonoBehaviour is created
 
-    [SerializeField] private float hoverHeight = 3f;
-    [SerializeField] private float amplitude = 1f;
+/*    [SerializeField] private float hoverHeight = 3f;
+*/    [SerializeField] private float amplitude = 1f;
     [SerializeField] private float frequency = 1f;
 
     private Vector2 startPos;

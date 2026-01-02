@@ -3,8 +3,8 @@ using UnityEngine;
 
 public class AddMeshCollidersToMap:MonoBehaviour
 {
-    [MenuItem("Tools/Add MeshColliders To Map Children")]
-    static void AddMeshColliders()
+/*    [MenuItem("Tools/Add MeshColliders To Map Children")]
+*/    static void AddMeshColliders()
     {
         GameObject map = GameObject.FindWithTag("Map");
         if (map == null)
