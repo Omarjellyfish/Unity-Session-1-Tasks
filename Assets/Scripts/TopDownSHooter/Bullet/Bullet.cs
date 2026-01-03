@@ -11,9 +11,12 @@ public class Bullet : MonoBehaviour
     }
     private void OnTriggerEnter2D(Collider2D collision)
     {
-        if (collision.GetComponent<IDamagable>()!=null)
+        if (collision.GetComponent<IDamagable>()!=null&&!collision.CompareTag("Player"))
         {
             collision.GetComponent<IDamagable>().TakeDamage(damage);
+            Destroy(gameObject);
+        }else if (collision.CompareTag("Wall"))
+        {
             Destroy(gameObject);
         }
     }

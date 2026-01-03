@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public interface IEnemy
+public interface IEnemy:IDamagable
 {
     void Attack();
     void Move();

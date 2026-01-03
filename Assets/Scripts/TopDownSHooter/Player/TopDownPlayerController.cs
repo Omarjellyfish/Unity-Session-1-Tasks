@@ -1,5 +1,6 @@
 using System.Collections;
 using UnityEngine;
+using UnityEngine.Rendering.Universal;
 
 public class TopDownPlayerController : MonoBehaviour
 {
@@ -27,6 +28,8 @@ public class TopDownPlayerController : MonoBehaviour
 
     Vector2 movement;
 
+
+    public static TopDownPlayerController Instance { get; private set; }
     // Item system
     public enum EquippedItem
     {
@@ -37,6 +40,20 @@ public class TopDownPlayerController : MonoBehaviour
 
     [Header("Equipment")]
     [SerializeField] private EquippedItem currentItem = EquippedItem.Flashlight;
+
+
+    private void Awake()
+    {
+        // Singleton pattern
+        if (Instance == null)
+        {
+            Instance = this;
+        }
+        else
+        {
+            Destroy(gameObject);
+        }
+    }
 
     void Start()
     {
@@ -149,11 +166,13 @@ public class TopDownPlayerController : MonoBehaviour
         {
            
             case EquippedItem.Flashlight:
+                body.GetComponentInChildren<Light2D>().enabled = true;
                 HandleFlashlightActions();
                 break;
 
             case EquippedItem.Pistol:
                 HandlePistolActions();
+                body.GetComponentInChildren<Light2D>().enabled = false;
                 break;
         }
     }
@@ -211,8 +230,8 @@ public class TopDownPlayerController : MonoBehaviour
         Vector2 direction = (mousePos - transform.position).normalized;
         float angle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
 
-        itemObject.transform.rotation = Quaternion.Euler(0f, 0f, angle);
-
+/*        itemObject.transform.rotation = Quaternion.Euler(0f, 0f, angle);
+*/
         // Also rotate body towards mouse if you want
         if (body != null)
         {
@@ -220,6 +239,10 @@ public class TopDownPlayerController : MonoBehaviour
         }
     }
 
+    public bool isPistolInHand()
+    {
+        return currentItem == EquippedItem.Pistol;
+    }
     void Shoot()
     {
         Debug.Log("BANG!");

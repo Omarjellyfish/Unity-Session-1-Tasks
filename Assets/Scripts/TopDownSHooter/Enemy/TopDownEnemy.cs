@@ -17,7 +17,7 @@ public class TopDownEnemy : Enemy
     {
         rb = GetComponent<Rigidbody2D>();
         animator = zombieSprite.GetComponent<Animator>();
-        player = GameObject.FindGameObjectWithTag("Player")?.transform;
+        player = GameObject.FindGameObjectWithTag("Player");
     }
 
     void Update()
@@ -27,7 +27,7 @@ public class TopDownEnemy : Enemy
         // Try to find player if lost
         if (player == null)
         {
-            player = GameObject.FindGameObjectWithTag("Player")?.transform;
+            player = GameObject.FindGameObjectWithTag("Player");
             return;
         }
 
@@ -51,7 +51,7 @@ public class TopDownEnemy : Enemy
 
     public override void Move()
     {
-        float distanceToPlayer = Vector2.Distance(transform.position, player.position);
+        float distanceToPlayer = Vector2.Distance(transform.position, player.transform.position);
 
         // Stop if in attack range
         if (distanceToPlayer <= attackRange)
@@ -62,7 +62,7 @@ public class TopDownEnemy : Enemy
         }
 
         // Move towards player
-        Vector2 direction = (player.position - transform.position).normalized;
+        Vector2 direction = (player.transform.position - transform.position).normalized;
         rb.linearVelocity = direction * moveSpeed;
 
         isMoving = true;
@@ -72,7 +72,7 @@ public class TopDownEnemy : Enemy
     {
         if (zombieSprite == null || player == null) return;
 
-        Vector2 direction = (player.position - transform.position).normalized;
+        Vector2 direction = (player.transform.position - transform.position).normalized;
         float angle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
         zombieSprite.transform.rotation = Quaternion.Euler(0f, 0f, angle);
     }
@@ -84,17 +84,20 @@ public class TopDownEnemy : Enemy
 
     public override void Attack()
     {
-        Debug.Log("Zombie attacks for " + attackDamage + " damage!");
-
-        // Try to damage player
-        IDamagable damagable = player.GetComponent<IDamagable>();
-        if (damagable != null)
+        if (player == null)
         {
-            damagable.TakeDamage(attackDamage);
+            Debug.LogWarning("Cannot attack: player is null");
+            return;
         }
 
-        // Trigger attack animation
-        animator.SetTrigger("Attack");
+        Debug.Log("Zombie attacks for " + attackDamage + " damage!");
+
+        if(TopDownPlayer.Instance == null)
+        {
+            Debug.LogWarning("Cannot attack: TopDownPlayer.Instance is null");
+            return;
+        }
+        TopDownPlayer.Instance?.TakeDamage(attackDamage);  
     }
 
     protected override void Die()

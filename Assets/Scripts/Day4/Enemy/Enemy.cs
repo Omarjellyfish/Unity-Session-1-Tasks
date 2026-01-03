@@ -8,11 +8,11 @@ public abstract class Enemy : MonoBehaviour,IEnemy,IDamagable
     [SerializeField] protected int attackDamage = 10;
     [SerializeField] protected float attackRange = 2f;
 
-    protected Transform player;
+    protected GameObject? player;
     protected bool isDead = false;
     protected void Start()
     {
-        player = GameObject.FindGameObjectWithTag("Player")?.transform;
+        player = GameObject.FindGameObjectWithTag("Player");
     }
     public abstract void Move();
     public abstract void Attack();
@@ -34,7 +34,7 @@ public abstract class Enemy : MonoBehaviour,IEnemy,IDamagable
     protected bool IsPlayerInRange(float range)
     {
         if (player == null) return false;
-        return Vector2.Distance(transform.position, player.position) <= range;
+        return Vector2.Distance(transform.position, player.transform.position) <= range;
     }
 
 }
