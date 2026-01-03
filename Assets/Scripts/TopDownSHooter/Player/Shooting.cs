@@ -13,11 +13,15 @@ public class Shooting : MonoBehaviour
 
     private Vector3 mousePos;
     private Vector2 direction;
-    
 
- 
+
+
     void Update()
     {
+
+      /*  if (TopDownPlayerController.Instance == null) return;
+        Debug.Log(TopDownPlayerController.Instance.GetCurrentItem());
+        if (TopDownPlayerController.Instance.GetCurrentItem() != TopDownPlayerController.EquippedItem.Pistol) return;*/
         mousePos = Camera.main.ScreenToWorldPoint(Input.mousePosition);
         direction = (mousePos - transform.position).normalized;
         if (Input.GetMouseButton(0))
@@ -32,4 +36,6 @@ public class Shooting : MonoBehaviour
             }
         }
     }
+
+
 }
