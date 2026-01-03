@@ -4,7 +4,6 @@ using UnityEngine;
 public class TopDownPlayerController : MonoBehaviour
 {
 
-    public static TopDownPlayerController Instance { get; private set; }
     [Header("References")]
     [SerializeField] private GameObject feet;
     [SerializeField] private GameObject body;
