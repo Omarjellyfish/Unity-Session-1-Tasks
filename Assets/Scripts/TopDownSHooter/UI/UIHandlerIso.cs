@@ -1,6 +1,6 @@
 using UnityEngine;
 using UnityEngine.UI;
-
+using UnityEngine.SceneManagement;
 public enum Menus
 {
     SETTINGS,
@@ -67,7 +67,7 @@ public class UIHandlerIso : MonoBehaviour
     {
         Debug.Log("Starting Game...");
         // Example:
-        // SceneManager.LoadScene("GameScene");
+        SceneManager.LoadScene("IsoShooter");
     }
 
     private void QuitGame()

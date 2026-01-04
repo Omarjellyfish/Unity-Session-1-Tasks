@@ -7,7 +7,8 @@ public class TopDownEnemy : Enemy
 
     [Header("Attack Settings")]
     [SerializeField] private float Cooldown = 1f;
-
+    public static System.Action OnEnemyDeath;
+    
     private Animator animator;
     private Rigidbody2D rb;
     private bool isMoving = false;
@@ -103,8 +104,14 @@ public class TopDownEnemy : Enemy
     protected override void Die()
     {
         base.Die();
-        rb.linearVelocity = Vector2.zero;
-        animator.SetTrigger("Die");
-        // Optionally: Destroy(gameObject, 2f);
+        if (rb != null)
+            rb.linearVelocity = Vector2.zero;
+        if (animator != null)
+            animator.SetTrigger("Die");
+        
+        // Invoke death event for UI to update kill count
+        OnEnemyDeath?.Invoke();
+        
+        Debug.Log("Enemy died!");
     }
 }
