@@ -1,9 +1,9 @@
 using UnityEngine;
 
-public interface IEnemy
+public interface IEnemy:IDamagable
 {
     void Attack();
     void Move();
 
-    void TakeDamage(float damage);
+    void TakeDamage(int damage);
 }
