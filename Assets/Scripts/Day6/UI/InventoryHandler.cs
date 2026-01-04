@@ -7,7 +7,7 @@ public class InventoryHandler : MonoBehaviour
     [SerializeField] GameObject InventoryItemFrame;
     private int curInventortySize = 0;
     [SerializeField] public int increaseInventoryBy = 5;
-    
+    [SerializeField] GameObject CanvasItemGrid;
     struct InventoryItem
     {
         public string itemName;
@@ -41,8 +41,8 @@ public class InventoryHandler : MonoBehaviour
             return;
         }
        
-        PopulateInventory();
-    } 
+/*        PopulateInventory();
+*/    } 
     void PopulateInventory()
     {
      foreach(var item in inventory)
@@ -56,7 +56,10 @@ public class InventoryHandler : MonoBehaviour
         AddFrameToinventory();
     }
 
-
+    public void onToggleInventory()
+    {
+        CanvasItemGrid.SetActive(!CanvasItemGrid.activeSelf);
+    }
     void AddFrameToinventory()
     {
         Instantiate(InventoryItemFrame, ContentGrid);
