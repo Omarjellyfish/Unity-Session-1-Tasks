@@ -6,7 +6,7 @@ public class KillCountDisplay : MonoBehaviour
 {
     [SerializeField] private TextMeshProUGUI killCountText;    private int killCount = 0;
     [SerializeField] private TextMeshProUGUI HealthText;
-    int health = TopDownPlayer.Instance.GetHealth();
+    int health;
     private void Start()
     {
         if (killCountText == null)
@@ -19,6 +19,7 @@ public class KillCountDisplay : MonoBehaviour
             Debug.LogError("KillCountDisplay: No Health UI element assigned!");
             return;
         }
+        health= TopDownPlayer.Instance.GetHealth();
 
         // Subscribe to enemy death event
         TopDownEnemy.OnEnemyDeath += OnEnemyKilled;
