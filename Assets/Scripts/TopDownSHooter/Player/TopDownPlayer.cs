@@ -5,6 +5,8 @@ public class TopDownPlayer : MonoBehaviour, IDamagable
     [SerializeField] private int health = 100;
     [SerializeField] private int maxHealth = 100;
 
+    public static System.Action OnTakeDamage;
+    public static System.Action OnPlayerHeal;
     public static TopDownPlayer Instance { get; private set; }
 
     private void Awake()
@@ -29,7 +31,7 @@ public class TopDownPlayer : MonoBehaviour, IDamagable
     {
         if (gameObject == null || !gameObject.activeSelf)
             return;
-
+        OnTakeDamage?.Invoke();
         Debug.Log("Player takes " + damage + " damage! Health: " + health);
         health -= damage;
 
@@ -54,6 +56,7 @@ public class TopDownPlayer : MonoBehaviour, IDamagable
         Debug.Log("Player heals " + amount + " health! Health: " + health);
         health = Mathf.Min(health + amount, maxHealth);
         Debug.Log("Player health after healing: " + health);
+        OnPlayerHeal?.Invoke();
 
     }
 
