@@ -34,8 +34,8 @@ public class UISettings : MonoBehaviour
         ControlsBtn.onClick.AddListener(() => OnStateChange(SettingMenu.Controls));
 
         // Ensure correct menu on start
-        OnStateChange(SettingMenu.Display);
-    }
+/*        OnStateChange(SettingMenu.Display);
+*/    }
 
     private void OnStateChange(SettingMenu state)
     {
